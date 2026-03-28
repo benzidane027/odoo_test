@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_request_system,request.base.system,furniture_request.model_supply_request,base.group_system,1,1,1,1
+access_request_base_user,request.base.user,furniture_request.model_supply_request,furniture_request.group_base_furniture_request,1,1,1,0
+
+access_request_line_base_user,request.line.base.user,furniture_request.model_supply_request_line,furniture_request.group_base_furniture_request,1,1,1,1
+access_hr_dep_group_department,hr.responsable.department,hr.model_hr_department,furniture_request.group_base_furniture_request,1,0,0,0
+access_hr_stock_location,hr.responsable.department,stock.model_stock_picking,furniture_request.group_furniture_request_stock_manager,1,1,1,0
+access_stock_location,hr.responsable.department,stock.model_stock_picking,furniture_request.group_base_furniture_request,1,0,0,0
+
+access_stock_loc_group_manager_stock_picking,stock.location.group.manager.stock,stock.model_stock_location,furniture_request.group_furniture_request_stock_manager,1,1,1,0
+access_stock_loc_group_manager_stock_move,stock.location.group.manager.stock,stock.model_stock_move,furniture_request.group_furniture_request_stock_manager,1,1,1,0
+
+access_stock_group_manager_stock_picking,stock.location.group.manager.stock,stock.model_stock_location,furniture_request.group_base_furniture_request,1,0,0,0
+access_stock__group_manager_stock_move,stock.location.group.manager.stock,stock.model_stock_move,furniture_request.group_base_furniture_request,1,0,0,0
+
+access_stock_product_category,request.base.user,stock.model_product_category,furniture_request.group_base_furniture_request,1,0,0,0

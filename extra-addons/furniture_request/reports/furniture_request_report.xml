@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="supply_request_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <style type="text/css">
+                        div.m_table { display:flex; }
+                        .m_table { border:none; width:100%; margin:auto; }
+                        .m_table th { padding:5px; font-weight:bold; border:1px solid black;
+                        text-align:center; }
+                        .m_table td { padding:4px; border:1px solid black; }
+                    </style>
+                    <div>
+                        <div class="text-center" style="margin-bottom:15px" name="title">
+                            <h2 style="font-size:16px;margin-bottom:15px;" t-esc="doc.name" />
+                        </div>
+                        <div name="infos">
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Name : </strong>
+                                    <span t-field="doc.user_id" />
+                                </div>
+                                <div class="col-6">
+                                    <strong>Fonction : </strong>
+                                    <span t-field="doc.fonction_id" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>Service : </strong>
+                                    <span t-field="doc.service_id" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong> : </strong>
+                                    <br />
+                                    <ul>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m_table" name="articles_table"
+                            style="margin-top:20px;font-size:12px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width:15%">
+                                            <span>Item code</span>
+                                        </th>
+                                        <th style="width:75%">
+                                            <span>Item Description &amp; Technical Specification</span>
+                                        </th>
+                                        <th style="width:10%">
+                                            <span>Quantity</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.line_ids" t-as="line">
+                                        <tr>
+
+                                            <t t-if="'[' in line.product_id.display_name">
+                                                <td class="text-left">
+                                                    <span
+                                                        t-esc="line.product_id.display_name[line.product_id.display_name.index('[')+1:line.product_id.display_name.index(']')]" />
+                                                </td>
+                                                <td class="text-left">
+                                                    <span
+                                                        t-esc="line.product_id.display_name[line.product_id.display_name.index(']')+1:]" />
+                                                </td>
+                                            </t>
+                                            <t t-else="">
+                                                <td class="text-left"></td>
+                                                <td class="text-left">
+                                                    <span t-field="line.product_id" />
+                                                </td>
+                                            </t>
+                                            <td class="text-right">
+                                                <span t-field="line.quantity" />
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div name="signature"
+                            style="width:97%;top:800px; page-break-inside: avoid;margin-top:10%;">
+                            <table
+                                style="width: 100%; height: 200px; padding-top:10px; padding-bottom:15px; padding-left:4px; page-break-before: auto;">
+                                <tr>
+                                    <th style="border: 1px solid black; width:30%; font-size:16px;">
+                                        <p
+                                            style="text-decoration:underline;padding-top:5px; text-align:center;">Requester
+                                            Signature:</p>
+                                        <br />
+                                        <p
+                                            style="text-decoration:underline;padding-top:60px;padding-left:5px; text-align:left;white-space:pre;">Date:
+                                            / / <br /></p>
+                                    </th>
+                                    <th style="width:5%;" />
+                                    <th
+                                        style="border: 1px solid black; width:30%; font-size:16px;margin-right: 15px; ">
+                                        <p
+                                            style="text-decoration:underline;padding-top:5px; text-align:center;">Manager
+                                            Signature:</p>
+                                        <br />
+                                        <p
+                                            style="text-decoration:underline;padding-top:60px; padding-left:5px; text-align:left;white-space:pre;">Date:
+                                            / / <br /></p>
+                                    </th>
+                                    <th style="width:5%;" />
+                                    <th style="border: 1px solid black; width:30%; font-size:16px;">
+                                        <p
+                                            style="text-decoration:underline;padding-top:5px; text-align:center;">GDS
+                                            Signature:</p>
+                                        <br />
+                                        <p
+                                            style="text-decoration:underline;padding-top:60px;padding-left:5px; text-align:left;white-space:pre;">Date:
+                                            / / <br /></p>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="report_supply_request" model="ir.actions.report">
+        <field name="name">furniture request</field>
+        <field name="model">supply.request</field>
+        <field name="binding_model_id" ref="model_supply_request" />
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">furniture_request.supply_request_report</field>
+        <field name="report_file">furniture_request.supply_request_report</field>
+        <field name="print_report_name">'Furniture Request - %s' % (object.name)</field>
+    </record>
+
+</odoo>
